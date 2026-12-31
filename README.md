@@ -82,6 +82,7 @@ NocoBase's own tables can't turn courses into columns or merge header cells, so 
 Its code is in [`score-sheet.js`](score-sheet.js).
 
 - It has one row per student and one column per course. The columns come from the scores, so a new course shows up by itself.
+- You can search by student name, and show only one sex or only students with a score below 50.
 - Scores below 50 are grey, as in the original sheet.
 - A blank cell means there is no score. A `0` is a real zero.
 
