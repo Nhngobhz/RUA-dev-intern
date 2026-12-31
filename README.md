@@ -97,6 +97,7 @@ turn on the UI editor, open the block's settings and choose **Write JavaScript**
 | `.env.example` | Settings to copy into `.env` |
 | `result.sql` | The whole app: tables, pages and data |
 | `score-sheet.js` | Code of the Score Sheet page |
+| `storage/uploads/` | The logo. Uploaded files aren't part of `result.sql` |
 
 ## Save your changes
 
