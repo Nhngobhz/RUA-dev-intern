@@ -3,6 +3,7 @@ storage/*
 
 backup
 log
+import
 
 # Dependencies
 node_modules/
