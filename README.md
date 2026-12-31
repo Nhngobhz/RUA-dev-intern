@@ -81,7 +81,6 @@ erDiagram
 | `docker-compose.yml` | Runs NocoBase and PostgreSQL |
 | `.env.example` | Settings to copy into `.env` |
 | `result.sql` | The whole app: tables, pages and data |
-| `import/` | The cleaned Excel files the data came from, and the SQL for the duplicate rules |
 
 ## Save your changes
 
