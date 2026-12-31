@@ -1,0 +1,103 @@
+# Student Information System for RUA
+
+A small student information system built on [NocoBase](https://www.nocobase.com), from
+[nocobase-template](https://github.com/Bunnarin/nocobase-template).
+It holds 4 faculties, 4 majors, 12 courses, 149 students and 641 scores.
+
+## Set it up
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), and it must be running.
+Run every command in the project folder.
+
+1. Copy the example settings:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Open `.env` and set your own `DB_PASSWORD` and `APP_KEY`. Leave `DB_USER` and `DB_DATABASE` as they are.
+
+2. Start only the database, then wait about 10 seconds:
+
+   ```powershell
+   docker compose up -d postgres
+   ```
+
+3. Load the data:
+
+   ```powershell
+   docker cp result.sql postgres:/tmp/result.sql
+   ```
+
+   ```powershell
+   docker exec postgres pg_restore --no-owner -U postgres -d erp /tmp/result.sql
+   ```
+
+4. Start the app:
+
+   ```powershell
+   docker compose up -d
+   ```
+
+5. After about a minute, open <http://127.0.0.1:13000> and sign in with the template's default account:
+   `nocobase` / `admin123`.
+
+The app only accepts connections from your own computer. Change the default password before opening it to anyone else.
+
+## Use it
+
+| I want to | Go to |
+|---|---|
+| Find a student | **Student Info → Students**, then search by major or name |
+| See all of one student's scores | **Students → View** on that student |
+| Add, edit or delete a student | **Students → Add new**, **Edit** or **Delete** |
+| Look up scores | **Student Info → Scores**, then search by course, student or major |
+| Change faculties, majors or courses | **Setup** |
+
+To stop the app, run `docker compose down`. Your data stays in the `storage` folder.
+
+## How the data is organized
+
+```mermaid
+erDiagram
+    faculty ||--o{ program : has
+    program ||--o{ student : has
+    student ||--o{ score : gets
+    course  ||--o{ score : "is graded by"
+```
+
+`program` is the table behind **Majors**.
+
+- Each score is its own row, linking one student to one course in one academic year.
+- A student's faculty comes from their major, so the two can't disagree.
+- The same name and birthday can't be entered twice, and a student can't have two scores for the same course in the same year.
+- A faculty, major, course or student that is still in use can't be deleted.
+- A score must be between 0 and 100.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `docker-compose.yml` | Runs NocoBase and PostgreSQL |
+| `.env.example` | Settings to copy into `.env` |
+| `result.sql` | The whole app: tables, pages and data |
+| `import/` | The cleaned Excel files the data came from, and the SQL for the duplicate rules |
+
+## Save your changes
+
+After changing anything in the app, export it again:
+
+```powershell
+docker exec postgres pg_dump -Fc -U postgres -d erp -f /tmp/result.sql
+```
+
+```powershell
+docker cp postgres:/tmp/result.sql result.sql
+```
+
+Don't use `> result.sql` in PowerShell. It corrupts the file.
+
+## Known issue
+
+The **SQL console** page needs the `@bunnarin/plugin-block-sql-console` plugin, which isn't included here.
+Without it, that page won't work and the log shows "Cannot find plugin". The rest of the app runs normally.
