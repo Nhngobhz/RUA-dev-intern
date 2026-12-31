@@ -48,9 +48,10 @@ The app only accepts connections from your own computer. Change the default pass
 
 | I want to | Go to |
 |---|---|
-| Find a student | **Student Info → Students**, then search by major or name |
+| Find a student | **Student Info → Students**, then search by faculty, major or name |
 | See all of one student's scores | **Students → View** on that student |
 | Add, edit or delete a student | **Students → Add new**, **Edit** or **Delete** |
+| See a whole faculty's scores, laid out like the original sheet | **Student Info → Score Sheet**, then pick a faculty |
 | Look up scores | **Student Info → Scores**, then search by course, student or major |
 | Change faculties, majors or courses | **Setup** |
 
@@ -73,6 +74,19 @@ erDiagram
 - The same name and birthday can't be entered twice, and a student can't have two scores for the same course in the same year.
 - A faculty, major, course or student that is still in use can't be deleted.
 - A score must be between 0 and 100.
+- A course stores its total, theory and practice credits, shown as `3 (2-1)`.
+
+## The Score Sheet page
+
+NocoBase's own tables can't turn courses into columns or merge header cells, so this page is a JS block.
+Its code is in [`score-sheet.js`](score-sheet.js).
+
+- It has one row per student and one column per course. The columns come from the scores, so a new course shows up by itself.
+- Scores below 50 are grey, as in the original sheet.
+- A blank cell means there is no score. A `0` is a real zero.
+
+The app runs the copy saved in the page, not the file. If you change one, change the other:
+turn on the UI editor, open the block's settings and choose **Write JavaScript**.
 
 ## Files
 
@@ -81,6 +95,7 @@ erDiagram
 | `docker-compose.yml` | Runs NocoBase and PostgreSQL |
 | `.env.example` | Settings to copy into `.env` |
 | `result.sql` | The whole app: tables, pages and data |
+| `score-sheet.js` | Code of the Score Sheet page |
 
 ## Save your changes
 
